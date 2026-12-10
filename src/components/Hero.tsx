@@ -14,7 +14,7 @@ import { Tilt } from "@/components/Tilt"
 // LiquidGlass adds the glass effect.
 // FillButton is your reusable animated link-button component.
 const COPIES = [0, 1, 2, 3, 4]//COPIES is used to render five copies of your name. This creates a long line of repeated text for the oversized background effect.
-const TICKER = "/// OPEN FOR INTERNSHIPS /// EMBEDDED /// BACKEND /// CLOUD /// "//TICKER stores the message displayed in the scrolling band.
+//const TICKER = "/// OPEN FOR INTERNSHIPS /// EMBEDDED /// BACKEND /// CLOUD /// "//TICKER stores the message displayed in the scrolling band.
 const rowClass = "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-none gap-[4vw] whitespace-nowrap font-display text-[clamp(120px,26vw,420px)] font-black uppercase leading-none tracking-tighter"//rowClass defines the styling for the oversized name rows, centering them and applying font styles. ; This is a reusable Tailwind class string for the oversized background name. ; Instead of repeating a long set of classes twice, you store them once and reuse them.
 
 export function Hero() {
