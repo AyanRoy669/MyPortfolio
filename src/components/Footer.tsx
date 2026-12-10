@@ -1,6 +1,5 @@
 import { FaGithub, FaLinkedinIn, FaInstagram, FaEnvelope } from "react-icons/fa"
 import { SiLeetcode } from "react-icons/si"
-import { NAV } from "@/data/nav"
 import { EMAIL, GITHUB_URL, INSTAGRAM_URL, LEETCODE_URL, LINKEDIN_URL } from "@/data/profile"
 import { SITEMAP } from "@/data/nav"
 
