@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ayan Roy | Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <!-- sets the theme before first paint so there is no flash -->
+    <script>
+      (function () { 
+        // This is an immediately invoked function expression, usually called an IIFE (Immediately Invoked Function Expression). It runs immediately when the browser reads it.
+        var saved = localStorage.getItem('theme'); //The browser checks whether the visitor previously selected a theme. localStorage is browser storage that persists after the tab or browser is closed.
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; //This uses a conditional expression:
+// - If a saved theme exists, use that.
+// - Otherwise, check the operating system's preferred colour scheme.
+        document.documentElement.classList.toggle('dark', dark);//document.documentElement refers to the <html> element.
+//         he second argument to classList.toggle() is a Boolean:
+// - true: add the dark class.
+// - false: remove the dark class.
+
+// Why do this inside HTML instead of waiting for React?
+// Because React takes a little time to load. If the user's saved theme is dark, but the page initially renders in light mode, they may briefly see a flash of the wrong theme. Applying the class early helps prevent that.
+        setTimeout(function () { document.documentElement.classList.add('hero-in'); }, 8000); // The final setTimeout is a safety net
+        //It ensures that the hero-in class is eventually added, even if the normal preloader sequence does not complete as expected. The class is used by your CSS to reveal the hero.
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div> <!--This empty element is where React will place your entire website.
+React does not need you to write the whole page directly in HTML. Instead, React creates and manages the page inside this element. -->
+    <script type="module" src="/src/main.tsx"></script> <!--This script tag loads your React application. This tells the browser to load your TypeScript/JSX entry file through Vite. type="module" enables JavaScript module features such as import and export-->
+  </body>
+</html>

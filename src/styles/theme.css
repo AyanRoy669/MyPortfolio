@@ -1,0 +1,44 @@
+:root {
+  --paper: #F3EEE3;
+  --ink: #111111;
+  --line: #111111;
+  --surface: #FFFBF0;
+}
+.dark {
+  --paper: #121212;
+  --ink: #F3EEE3;
+  --line: #F3EEE3;
+  --surface: #1C1C1C;
+}
+
+/* "inline" makes Tailwind read these variables at runtime, so the theme can switch */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --shadow-brutal: 6px 6px 0 0 var(--line);
+  --shadow-brutal-sm: 3px 3px 0 0 var(--line);
+  --shadow-lift: var(--lx, 6px) var(--ly, 6px) 0 0 var(--line);
+}
+
+@theme {
+  --color-sun: #FFD60A;
+  --color-coral: #FF5C39;
+  --color-cobalt: #2F4BFF;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-accent: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --animate-marquee: marquee 28s linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+  }
+}

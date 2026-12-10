@@ -1,0 +1,162 @@
+Some React concepts you should now be comfortable with
+These concepts appear throughout your project. Understanding them will make it much easier to read unfamiliar React code.
+Concept	Simple explanation	Example in your project
+Component	A reusable part of the interface	Hero, Work, Journey
+JSX	HTML-like syntax written inside JavaScript/TypeScript	return (<section>...</section>)
+Props	Information passed from a parent to a child	CaseStudy p={p}
+State	Information React remembers and updates	useState(false)
+Ref	A reference to an element or mutable value	useRef(null)
+Effect	Code that synchronises with something outside React	Event listeners, timers, observers
+Hook	A React function for using state or other React features	useState, useEffect, useScroll
+Conditional rendering	Show something depending on a condition	open && <Panel />
+Mapping	Generate multiple elements from an array	PROJECT_DETAILS.map(...)
+Lazy loading	Load a component only when needed	lazy(() => import(...))
+Type/interface	Defines what kind of information is allowed	ProjectDetail
+Callback	A function passed to another component	onActiveChange={setActive}
+
+A few syntax patterns are particularly worth recognising.
+
+Named exports and default exports
+export function Hero() { ... }
+
+
+is a named export, imported with:
+import { Hero } from "@/components/Hero"
+
+
+But:
+export default function App() { ... }
+
+
+is a default export, imported with:
+import App from "./App"
+
+
+State updates
+setOpen(false)
+
+
+sets the state to false.
+setOpen((previous) => !previous)
+
+
+calculates the new value from the previous value.
+
+Use the second form when the next value depends on the current value.
+
+Conditional rendering
+{copied ? "Copied!" : "Copy"}
+
+
+is a ternary expression.
+{picked && <div>{picked.title}</div>}
+
+
+uses logical AND to render the element only when picked is truthy.
+
+Array mapping
+{LINKS.map((link) => (
+  <a key={link.label} href={link.href}>
+    {link.label}
+  </a>
+))}
+
+
+means "for each link in the LINKS array, create an anchor element."
+
+The key gives React a stable way of identifying each element in the list.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+How everything connects — the most important part
+You've now seen most of the individual files. The next step is understanding how information and behaviour travel between them.
+A. Where your website's content comes from
+data/media.ts
+
+Portrait, resume, project images and other visual assets.
+
+
+Hero / About
+
+Portrait and image assets
+
+
+Work / Interlude / Skills
+
+Project images and visual assets
+
+
+
+
+data/projects.ts
+
+Detailed information about your five projects.
+
+
+Work.tsx → CaseStudy.tsx
+
+Work displays the project cards; CaseStudy displays the detailed project information when expanded.
+
+
+data/journey.ts
+
+Timeline/book information
+
+
+Journey.tsx
+
+3D bookshelf
+
+
+data/profile.ts
+
+Biography, facts, email and links
+
+
+About / Contacts
+
+Profile and contact information
+
+
+
+
+This is the architecture you should remember:
+
+Data files contain information. Components display information. UI components provide reusable interactions and effects. App.tsx assembles the page.
+B. How the theme toggle works
+The theme system is connected across four files:
+1. index.html checks the saved preference before React starts.
+2. ThemeToggle.tsx changes the dark class and saves the preference.
+3. useIsDark.ts observes the class change.
+4. PageTrail.tsx receives the updated theme and selects the correct colours for PixelCanvas.
+This is a good example of several small components working together to create one feature.
+C. How the preloader reveals the website
+The preloader and CSS work together:
+1. Preloader.tsx starts its counter and image animation.
+2. Its state changes from count to hide to split.
+3. The two panels move apart.
+4. It adds hero-in to the root HTML element.
+5. index.css detects .hero-in and reveals the elements with .reveal and .reveal-fade.
+6. The preloader eventually returns null.
+The preloader is therefore controlling when the CSS entrance effects begin.
+D. How your 3D sections avoid slowing down the initial page
+Your heavier visuals use a similar loading strategy:
+Section	Heavy component	Loading strategy
+Work	Liquid Glass Carousel	Lazy import, viewport detection, Suspense and WebGL error fallback
+Journey	Newsletter Bookshelf	Lazy import, viewport detection, Suspense and SafeBoundary
+Contact	Liquid Chrome	Lazy import, viewport detection and Suspense
+
+This is an important performance decision.
+
+The website does not need to load every 3D visual immediately. It can load the components when the visitor approaches the section.

@@ -1,0 +1,94 @@
+/* BUNNY.EXE: layering, colours and device rules. The movement itself is driven from JS. */
+
+/* one fixed, click-through layer above the page (the header is z-50, the preloader z-100 but the bunny
+   only appears after the preloader has finished) */
+.bunny-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  contain: layout style;
+}
+
+.bunny-root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transform-origin: 50% 100%; /* squash, stretch and lean pivot about the feet */
+  will-change: transform, opacity;
+}
+
+.bunny-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* light theme (the default): a thin dark outline keeps the cream bunny visible on the cream page.
+   dark theme: only a faint inner edge (invisible against the black page) so head, body and paws stay
+   distinguishable without turning into an outlined cartoon */
+.bunny-svg,
+.bunny-fx {
+  --bunny-stroke: #090909;
+  --bunny-stroke-w: 1.5px;
+  --bunny-fx: #090909;
+  --bunny-fx-edge: #090909;
+}
+.dark .bunny-svg,
+.dark .bunny-fx {
+  --bunny-stroke: #b3a98d;
+  --bunny-stroke-w: 1.1px;
+  --bunny-fx: #f4f0e6;
+  --bunny-fx-edge: transparent;
+}
+
+.bunny-fill {
+  fill: #f4f0e6;
+  stroke: var(--bunny-stroke);
+  stroke-width: var(--bunny-stroke-w);
+  stroke-linejoin: round;
+}
+.bunny-inner { fill: #e4dcc6; }
+.bunny-ink { fill: #090909; }
+.bunny-yellow { fill: #ffd600; }
+.bunny-line {
+  fill: none;
+  stroke: #090909;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* effects (particles, sparkles, Zs...) */
+.bunny-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bunny-fx-soft { fill: var(--bunny-fx); }
+.bunny-fx-yellow { fill: #ffd600; stroke: var(--bunny-fx-edge); stroke-width: 0.8; stroke-linejoin: round; }
+.bunny-fx-stroke { fill: none; stroke: #ffd600; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bunny-fx-text {
+  fill: var(--bunny-fx);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 800;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--bunny-fx-edge);
+  stroke-width: 0;
+}
+.bunny-fx-question { fill: #ffd600; stroke: var(--bunny-fx-edge); stroke-width: 2px; }
+.bunny-ghost { fill: var(--bunny-fx); }
+
+/* touch devices and coarse pointers: no floating bunny at all */
+@media (hover: none), (pointer: coarse) {
+  .bunny-layer { display: none; }
+}
+/* reduced motion: no particles, sparkles or trails (the engine also stops hopping, sleeping, etc.) */
+@media (prefers-reduced-motion: reduce) {
+  .bunny-fx { display: none; }
+}
