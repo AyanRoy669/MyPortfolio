@@ -51,7 +51,7 @@ function Photo({ photo, tilt, onOpen }: { photo: { src: string; caption?: string
       disabled={bad}
       data-bunny="button"
       aria-label={photo.caption ? `Open photo: ${photo.caption}` : "Open photo"}
-      className={`w-36 shrink-0 border-[3px] border-[color:var(--jm-line)] bg-[color:var(--jm-panel)] p-1.5 text-left transition-transform duration-300 hover:rotate-0 hover:scale-105 focus-visible:rotate-0 focus-visible:scale-105 focus-visible:outline-none ${
+      className={`max-w-[6rem] flex-1 basis-0 border-[3px] border-[color:var(--jm-line)] bg-[color:var(--jm-panel)] p-1.5 text-left transition-transform duration-300 hover:rotate-0 hover:scale-105 focus-visible:rotate-0 focus-visible:scale-105 focus-visible:outline-none ${
         bad ? "cursor-default" : "cursor-zoom-in"
       } ${photo.caption ? "pb-0" : ""} ${tilt}`}
     >
@@ -62,7 +62,7 @@ function Photo({ photo, tilt, onOpen }: { photo: { src: string; caption?: string
           <img src={photo.src} alt="" loading="lazy" onError={() => setBad(true)} className="h-full w-full object-cover" />
         )}
       </span>
-      {photo.caption && <span className="block px-1 py-2.5 text-center font-accent text-[15px] leading-tight">{photo.caption}</span>}
+      {photo.caption && <span className="block px-1 py-2.5 text-center break-words font-accent text-[13px] leading-tight">{photo.caption}</span>}
     </button>
   )
 }
@@ -574,7 +574,7 @@ export function Journey() {
                     {stop.images.length > 0 && (
                       <>
                         <p className="mt-5 font-mono text-xs font-bold uppercase text-[#FF4DA6]">Gallery</p>
-                        <div className="mt-3 flex gap-4 overflow-x-auto pb-2 pl-1 pt-1">
+                        <div className="mt-3 flex gap-3 px-1 pb-2 pt-1">
                           {stop.images.map((img, i) => {
                             const photo = asPhoto(img)
                             return <Photo key={photo.src} photo={photo} tilt={TILTS[i % TILTS.length] as string} onOpen={() => setLightbox(i)} />

@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react" //useState stores information that can change while the component is alive. When state changes, React can render the component again using the new values.
 //useEffect lets the component run side effects, such as starting timers or changing browser styles.
 import { motion } from "framer-motion" //motion is Framer Motion's animated version of normal HTML elements.
-import { PROJECTS } from "@/data/media" //PROJECTS is imported from your data file. The loader cycles through those images rather than hardcoding image paths.
 
 const DURATION = 2200 // how long the counter runs (ms)
-const FLIP_MS = 150   // how long each image shows (ms)
 const DEV = false      // set to false before publishing so returning visitors skip the intro
 
 type Phase = "count" | "hide" | "split" //is a union type. It means that a variable of type Phase is only allowed to contain one of those three strings.
@@ -26,7 +24,6 @@ export function Preloader() {
 // - "split": move the top and bottom panels apart.
   
   const [count, setCount] = useState(0)//count Stores the percentage displayed on screen, from 0 to 100.
-  const [frame, setFrame] = useState(0)// frame Stores the index of the current image being displayed. It starts at 0, meaning the first image in the PROJECTS array. Tracks which project image should be visible.
 
   //The useEffect hook runs the animation logic when the component is mounted. It sets up timers and animation frames to update the state over time, creating the preloader animation. When the component is unmounted, it cleans up the timers and restores the page's scroll behavior.
   useEffect(() => {
@@ -43,9 +40,6 @@ export function Preloader() {
 
     const timers: number[] = []
     let raf = 0
-    const flip = window.setInterval(() => setFrame((f) => f + 1), FLIP_MS)// flip is a timer that increments the frame state every FLIP_MS milliseconds. This changes which image is displayed in the preloader.
-    //This is the functional form of a React state update. React supplies the latest previous value, and the callback returns the next value.
-    //This is safer than relying on a potentially old captured value.
     const t0 = performance.now()// t0 Stores the timestamp when the animation starts. It is used to calculate how much time has passed and how far along the counting animation should be.; it is the animatin timer, This records a high-resolution starting timestamp.
 
     const tick = (now: number) => {
@@ -65,7 +59,6 @@ export function Preloader() {
 // It is commonly used for smooth visual updates because it follows the browser's rendering cycle.
 // When the progress reaches 1, the animation moves to the next phase:
 
-      window.clearInterval(flip) //The image rotation stops, and the image card begins to disappear.
       setPhase("hide") // the image card shrinks away
       timers.push(
         //Then the nested timeouts schedule the next stages:
@@ -93,7 +86,6 @@ export function Preloader() {
 // This is a fundamental React habit: whenever an effect creates something that continues running outside React, you should consider how it will be cleaned up.
       return() => {
       cancelAnimationFrame(raf)
-      window.clearInterval(flip)
       timers.forEach(window.clearTimeout)
       root.style.overflow = ""
     }
@@ -102,11 +94,7 @@ export function Preloader() {
   // The render condition and the image index :
   //Once the loading animation has finished, the preloader returns null.
   //In React, returning null means "render nothing."
-  if (done) return null//If done is true, the preloader has finished and should be removed from the DOM. In that case, the component returns null, meaning it renders nothing. This effectively removes the preloader from the page once its animation is complete.
-
-  const current = frame % PROJECTS.length// current calculates which image from the PROJECTS array should be displayed based on the current frame. It uses the modulo operator to loop back to the first image after reaching the last one, creating a continuous cycle through the images.
-  //The modulo operator % keeps the frame index within the valid image range. This makes the image rotation loop back to the first image.
-  
+  if (done) return null//If done is true, the preloader has finished and should be removed from the DOM. In that case, the component returns null, meaning it renders nothing. This effectively removes the preloader from the page once its animation is complete. 
 
   return (
     <div className="fixed inset-0 z-[100]" aria-hidden="true">
@@ -143,22 +131,6 @@ aria-hidden="true" marks this purely visual element as hidden from assistive tec
           </div>
         </motion.div>
       ))}
-
-      <motion.div
-        className="absolute left-1/2 top-1/2 z-10 aspect-[3/4] w-[min(52vw,340px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden border-[3px] border-line bg-sun shadow-brutal"
-        animate={{ scale: phase === "count" ? 1 : 0.85, opacity: phase === "count" ? 1 : 0 }}
-        transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
-      >
-        {PROJECTS.map((p, i) => (
-          <img
-            key={p.src}
-            src={p.src}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ opacity: i === current ? 1 : 0 }}
-          />
-        ))}
-      </motion.div>
 
       <motion.div
         className="absolute bottom-5 left-6 z-10 font-display text-[clamp(28px,5vw,56px)] font-black tabular-nums text-ink"
