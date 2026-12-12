@@ -1,7 +1,7 @@
 import { Kinetic } from "@/components/Kinetic"
 import { Signature } from "@/components/ui/signature"
 import { ABOUT_PHOTO } from "@/data/media"
-import { BIO, FACTS, HOW_I_WORK } from "@/data/profile"
+import { BIO, FACTS, } from "@/data/profile"
 import { Tilt } from "@/components/Tilt"
 
 export function About() {
