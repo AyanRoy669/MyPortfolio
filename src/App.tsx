@@ -8,8 +8,6 @@ import { Ticker } from "@/components/Ticker"
 import { About } from "@/components/About"
 import { TechStack } from "@/components/TechStack"
 import { Work } from "@/components/Work"
-import { Interlude } from "@/components/Interlude"
-import { Skills } from "@/components/Skills"
 import { Journey } from "@/components/Journey"
 import { Stats } from "@/components/Stats"
 import { Contact } from "@/components/Contacts"
@@ -38,8 +36,6 @@ They are outside the <main> element because they act as global page-level interf
 The order in this file is also the order in which these sections appear vertically on the page:
 1. Hero
 2. Work
-3. Interlude
-4. Skills
 5. Journey
 6. About
 7. Contact
@@ -51,8 +47,6 @@ For example, moving <About /> above <Hero /> would move the About section above 
         <About />
         <TechStack />
         <Work />
-        <Interlude />
-        <Skills />
         <Journey />
         <Stats />
         <Contact />

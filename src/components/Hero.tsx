@@ -104,7 +104,7 @@ md:grid-cols-12: switches to a 12-column grid at the medium breakpoint. */}
           </h1>
 
           <p className="mt-6 max-w-xl text-lg font-medium reveal [--d:.6s]"> {/*The reveal and [--d:.6s] classes are custom CSS animation hooks. The second sets a custom CSS variable used as an animation delay. */}
-            B.Tech CSE student building embedded systems, backends, and cloud pipelines.
+            B.Tech CSE student interested in FullStack Development, Mobile Applications, Backends, and Cloud Pipelines.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4 pointer-events-auto reveal [--d:.75s]">

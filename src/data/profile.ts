@@ -1,4 +1,4 @@
-export const EMAIL = "ayan.25bce7124@vitapstudent.ac.in"
+export const EMAIL = "official.ayanroy@gmail.com"
 export const GITHUB_USER = "AyanRoy669"
 export const LEETCODE_USER: string = "Ayan_Shadow" // <- put your LeetCode username here
 export const LEETCODE_API = "https://leetcode-stats.tashif.codes" // unofficial, may change

@@ -3,6 +3,7 @@ import { createPortal } from "react-dom"
 import { animate, motion, useReducedMotion } from "framer-motion"
 import type { WorkProject } from "@/data/work"
 import { MaskLine } from "@/components/ui/mask-reveal"
+import { useFitText } from "@/hooks/useFitText"
 import { EASE } from "@/lib/motion"
 
 interface Props {
@@ -42,6 +43,7 @@ function Fill() {
 export function ProjectCaseStudy({ projects, project, index, originRect, getTargetRect, onNavigate, onClosed }: Props) {
   const reduce = useReducedMotion() ?? false
   const titleId = useId()
+  const { boxRef: titleBoxRef, headingRef: titleRef, textRef: titleTextRef } = useFitText(project.title) // one line; shrinks only if it must
   const dialogRef = useRef<HTMLDivElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
   const slotRef = useRef<HTMLDivElement>(null) // where the big image sits in the layout
@@ -279,15 +281,19 @@ export function ProjectCaseStudy({ projects, project, index, originRect, getTarg
           {/* opening view */}
           <section className="grid gap-8 px-4 pb-16 pt-8 md:grid-cols-12 md:gap-10 md:px-10 md:pt-10">
             <div className="flex flex-col justify-between gap-8 md:col-span-5">
-              <div>
+              <div ref={titleBoxRef}>
                 <span
                   className="inline-block px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest"
                   style={{ background: project.color, color: project.onColor }}
                 >
                   {project.status}
                 </span>
-                <h2 id={titleId} className="mt-6 font-accent text-[clamp(60px,9.5vw,170px)] leading-[0.86] tracking-tight">
-                  <MaskLine delay={0.3}>{project.title}</MaskLine>
+                <h2 ref={titleRef} id={titleId} className="mt-6 whitespace-nowrap font-accent leading-[0.86] tracking-tight">
+                  <MaskLine delay={0.3}>
+                    <span ref={titleTextRef} className="inline-block">
+                      {project.title}
+                    </span>
+                  </MaskLine>
                 </h2>
                 <MaskLine delay={0.5} className="mt-6 max-w-md text-lg md:text-xl">
                   <p>{project.tagline}</p>

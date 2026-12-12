@@ -56,7 +56,7 @@ export function About() {
               ))}
             </dl>
 
-            <div className="mt-8">
+            {/* <div className="mt-8">
               <p className="font-mono text-xs font-bold uppercase text-coral">How I work</p>
               <ul className="mt-3 space-y-2">
                 {HOW_I_WORK.map((line) => (
@@ -65,7 +65,7 @@ export function About() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </div> */}
 
             <Signature text="Ayan Roy" fontSize={64} inView duration={1.6} className="-my-6 mt-6 text-ink" />
           </div>

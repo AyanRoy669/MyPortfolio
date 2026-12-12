@@ -3,7 +3,8 @@ import {
   AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll,
 } from "framer-motion"
 import { Kinetic } from "@/components/Kinetic"
-import { MAP_IMAGE, STOPS, type Stop } from "@/data/journeyMap"
+import { MAP_IMAGE, STOPS, asPhoto, type Stop } from "@/data/journeyMap"
+import { PhotoLightbox } from "@/components/PhotoLightbox"
 import { CITY, WORLD } from "@/lib/cityArt"
 import { HEART_CENTER, HEART_SIZE, ROUTE_POINTS, pointAt, routeUpTo, type Pt } from "@/lib/heart"
 
@@ -40,20 +41,29 @@ function arcAt(u: number) {
 
 const TILTS = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-3"]
 
-function Photo({ src, tilt }: { src: string; tilt: string }) {
+// a small framed photo with its caption underneath; clicking it opens the full-size viewer
+function Photo({ photo, tilt, onOpen }: { photo: { src: string; caption?: string }; tilt: string; onOpen: () => void }) {
   const [bad, setBad] = useState(false)
   return (
-    <div
-      className={`aspect-[4/5] w-24 shrink-0 border-[3px] border-[color:var(--jm-line)] bg-[color:var(--jm-panel)] transition-transform duration-300 hover:rotate-0 hover:scale-105 ${tilt}`}
+    <button
+      type="button"
+      onClick={onOpen}
+      disabled={bad}
+      data-bunny="button"
+      aria-label={photo.caption ? `Open photo: ${photo.caption}` : "Open photo"}
+      className={`w-36 shrink-0 border-[3px] border-[color:var(--jm-line)] bg-[color:var(--jm-panel)] p-1.5 text-left transition-transform duration-300 hover:rotate-0 hover:scale-105 focus-visible:rotate-0 focus-visible:scale-105 focus-visible:outline-none ${
+        bad ? "cursor-default" : "cursor-zoom-in"
+      } ${photo.caption ? "pb-0" : ""} ${tilt}`}
     >
-      {bad ? (
-        <span className="grid h-full place-items-center px-1 text-center font-mono text-[9px] font-bold uppercase opacity-50">
-          Add photo
-        </span>
-      ) : (
-        <img src={src} alt="" loading="lazy" onError={() => setBad(true)} className="h-full w-full object-cover" />
-      )}
-    </div>
+      <span className="block aspect-[4/5] overflow-hidden">
+        {bad ? (
+          <span className="grid h-full place-items-center px-1 text-center font-mono text-[9px] font-bold uppercase opacity-50">Add photo</span>
+        ) : (
+          <img src={photo.src} alt="" loading="lazy" onError={() => setBad(true)} className="h-full w-full object-cover" />
+        )}
+      </span>
+      {photo.caption && <span className="block px-1 py-2.5 text-center font-accent text-[15px] leading-tight">{photo.caption}</span>}
+    </button>
   )
 }
 
@@ -104,6 +114,7 @@ export function Journey() {
   const inView = useInView(stickyRef, { margin: "200px 0px" })
   const [active, setActive] = useState(0)
   const [showCard, setShowCard] = useState(false)
+    const [lightbox, setLightbox] = useState<number | null>(null) // which photo of the current stop is open full-size
 
   const { scrollYProgress } = useScroll({ target: wrapRef, offset: ["start start", "end end"] })
 
@@ -511,7 +522,7 @@ export function Journey() {
           </div>
 
           {/* story card: appears once the map has zoomed in */}
-          <div className="pointer-events-none absolute inset-x-3 bottom-24 z-10 lg:inset-x-auto lg:bottom-auto lg:left-8 lg:top-1/2 lg:w-[430px] lg:-translate-y-1/2">
+          <div className="pointer-events-none absolute inset-x-3 bottom-24 z-10 lg:inset-x-auto lg:bottom-auto lg:left-8 lg:top-1/2 lg:w-[26.875rem] lg:-translate-y-1/2">
             <AnimatePresence mode="wait">
               {showCard && (
                 <motion.article
@@ -563,10 +574,11 @@ export function Journey() {
                     {stop.images.length > 0 && (
                       <>
                         <p className="mt-5 font-mono text-xs font-bold uppercase text-[#FF4DA6]">Gallery</p>
-                        <div className="mt-3 flex gap-3 overflow-x-auto pb-2 pl-1 pt-1">
-                          {stop.images.map((src, i) => (
-                            <Photo key={src} src={src} tilt={TILTS[i % TILTS.length] as string} />
-                          ))}
+                        <div className="mt-3 flex gap-4 overflow-x-auto pb-2 pl-1 pt-1">
+                          {stop.images.map((img, i) => {
+                            const photo = asPhoto(img)
+                            return <Photo key={photo.src} photo={photo} tilt={TILTS[i % TILTS.length] as string} onOpen={() => setLightbox(i)} />
+                          })}
                         </div>
                       </>
                     )}
@@ -603,6 +615,19 @@ export function Journey() {
           </div>
         </div>
       </div>
+            {/* the full-size photo viewer */}
+      <AnimatePresence>
+        {lightbox !== null && (
+          <PhotoLightbox
+            photos={stop.images.map(asPhoto)}
+            index={lightbox}
+            kicker={`${stop.date} · ${stop.place}`}
+            title={stop.title}
+            onIndex={setLightbox}
+            onClose={() => setLightbox(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   )
 }

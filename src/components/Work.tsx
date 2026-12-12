@@ -75,7 +75,7 @@ export function Work() {
   return (
     <section ref={sectionRef} id="work" className="border-b-[3px] border-line">
       {/* the header is 80px tall (see scroll-padding-top), so the section fills exactly the rest of the screen */}
-      <div className="grid md:h-[calc(100svh-80px)] md:min-h-[600px] md:grid-cols-[55fr_45fr]">
+      <div className="grid md:h-[calc(100svh-5rem)] md:min-h-[37.5rem] md:grid-cols-[55fr_45fr]">
         <ProjectPreview
           projects={projects}
           activeIndex={active}

@@ -6,6 +6,9 @@ export const MAP_IMAGE: { src: string; x: number; y: number; w: number; h: numbe
 // example: { src: "/assets/journey/map.png", x: -1900, y: -1200, w: 3800, h: 2600 }
 
 export const HOME = { lat: 22.6190006, lng: 88.3891811 } // kept for reference, no longer used
+// a photo is either just its path, or a path with a caption shown under it (and in the viewer)
+export type JourneyImage = string | { src: string; caption?: string }
+export const asPhoto = (img: JourneyImage) => (typeof img === "string" ? { src: img } : img)
 export type Stop = {
   id: string
   place: string // short name shown on the map pin and timeline
@@ -15,7 +18,7 @@ export type Stop = {
   emoji: string
   color: string // pin and card-header colour (keep it light so black text stays readable)
   district: string // faint label printed on the map next to the pin
-  images: string[] // photos in public/assets/journey/
+  images: JourneyImage[] // photos in public/assets/journey/, e.g. "/a.png" or { src: "/a.png", caption: "Day 1" } // photos in public/assets/journey/
   links?: { label: string; href: string }[]
 }
 
@@ -30,7 +33,7 @@ export const STOPS: Stop[] = [
     emoji: "🏫",
     color: "#FFD60A",
     district: "School District",
-    images: ["/assets/journey/school-1.png", "/assets/journey/school-2.png", "/assets/journey/school-3.png"],
+    images: [{ src: "/assets/journey/school-1.png", caption: "My School" }, { src: "/assets/journey/school-2.png", caption: "Class Group Photo" }, { src: "/assets/journey/school-3.png", caption: "Our Last School Trip" }],
   },
   {
     id: "college",
@@ -42,7 +45,7 @@ export const STOPS: Stop[] = [
     emoji: "🎓",
     color: "#FF5C39",
     district: "Campus",
-    images: ["/assets/journey/college-1.png", "/assets/journey/college-2.png", "/assets/journey/college-3.png"],
+    images: [{ src: "/assets/journey/college-1.png", caption: "Central Block" }, { src: "/assets/journey/college-2.png", caption: "1st Year" }, { src: "/assets/journey/college-3.png", caption: "My First College Event" }],
   },
   {
     id: "sih",
@@ -54,7 +57,7 @@ export const STOPS: Stop[] = [
     emoji: "🚀",
     color: "#3DDC97",
     district: "Hackathon Row",
-    images: ["/assets/journey/sih-1.png", "/assets/journey/sih-2.png", "/assets/journey/sih-3.png"],
+    images: [{ src: "/assets/journey/sih-1.png", caption: "SIH Team Photo" }, { src: "/assets/journey/sih-2.png", caption: "Idea Presentation" }, { src: "/assets/journey/sih-3.png", caption: "Final Demo" }],
   },
   {
     id: "achievements",
@@ -66,7 +69,7 @@ export const STOPS: Stop[] = [
     emoji: "🏆",
     color: "#67E8F9",
     district: "Achievements Ave",
-    images: ["/assets/journey/cert-1.png", "/assets/journey/cert-2.png", "/assets/journey/cert-3.png"],
+    images: [{ src: "/assets/journey/cert-1.png", caption: "IIT Hyderabad Hackathon" }, { src: "/assets/journey/cert-2.png", caption: "Datacom Job Simulation" }, { src: "/assets/journey/cert-3.png", caption: "Gemini GameOn Night" }],
   },
   {
     id: "creator",
